@@ -17,3 +17,7 @@ Live CRM integrations, causal attribution, total-company ARR/churn, user authent
 Five-minute first growth review; 30% reduction in review preparation time vs spreadsheets; four of five pilot users correctly interpret significance and CAC. No measured customer outcomes yet.
 ## Risks
 Selection bias, sample ratio mismatch, repeated peeking, confounding, inconsistent attribution windows and overoptimizing CAC. Validate with randomized assignment, predefined metrics and horizon, guardrails, incremental tests and consistent cohort definitions.
+
+
+## V2 acceptance criteria
+Import unique channel rows with nonnegative finite metrics and monotonic integer funnel counts; reject invalid files without replacing current data. Display approximate Wald interval only when observed success/failure counts are adequate. Plan equal-arm sample size for baseline and relative MDE. Calculate gross-profit LTV and CAC payback from explicit assumptions. Project spend at constant observed efficiency, flag missing baseline. Add, remove, reprioritize and move experiments between Backlog, Running and Completed; persist board locally. Export current scenario and board. No shared storage or live connectors.
