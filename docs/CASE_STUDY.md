@@ -13,3 +13,7 @@ Built channel-scoped funnels and economics, all-channel paid cohort heatmap, edi
 18 engine assertions passed; app syntax checked. Browser tests and customer research pending. Proposed pilot compares timed spreadsheet reviews against the prototype and tests statistical interpretation.
 ## Next steps
 Validate event definitions and attribution windows, add power planning and guardrail metrics, then test live connectors with design partners. No revenue, adoption or business impact claimed.
+
+
+## V2 decision workflow
+Import channel aggregates, diagnose funnel loss, evaluate experiment uncertainty, size a follow-up test, model unit economics, compare acquisition budgets, and move a prioritized experiment into Running. Default test has approximate 95% absolute-lift interval 0.41–2.19 percentage points. Planning a 20% relative lift from 4.8% requires approximately 8,518 users per arm. These are synthetic examples, not achieved outcomes. V2 trades forecast realism for explainability; constant CAC ignores saturation. Board persistence is local only. 35 engine assertions passed; browser and V2 deployment verification pending.
