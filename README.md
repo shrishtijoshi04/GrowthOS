@@ -4,6 +4,8 @@ Identify growth opportunities, validate experiments and allocate investment.
 
 [Live demo](https://shrishtijoshi04.github.io/GrowthOS/) · [PRD](docs/PRD.md) · [Strategy](docs/STRATEGY.md) · [Architecture](docs/ARCHITECTURE.md) · [Case study](docs/CASE_STUDY.md)
 
+[Customer journey map](https://github.com/shrishtijoshi04/shrishtijoshi04/blob/main/journeys/growthos.md)
+
 ## Product preview
 
 [![GrowthOS dashboard](growthos-dashboard.png)](https://shrishtijoshi04.github.io/GrowthOS/)
