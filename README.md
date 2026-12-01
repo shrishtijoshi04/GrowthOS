@@ -6,6 +6,8 @@ Identify growth opportunities, validate experiments and allocate investment.
 
 [Customer journey map](https://github.com/shrishtijoshi04/shrishtijoshi04/blob/main/journeys/growthos.md)
 
+[Growth strategy and experimentation frameworks](https://github.com/shrishtijoshi04/shrishtijoshi04/blob/main/growth/README.md)
+
 ## Product preview
 
 [![GrowthOS dashboard](growthos-dashboard.png)](https://shrishtijoshi04.github.io/GrowthOS/)
