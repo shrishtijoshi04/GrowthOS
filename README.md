@@ -4,6 +4,12 @@ Identify growth opportunities, validate experiments and allocate investment.
 
 [Live demo](https://shrishtijoshi04.github.io/GrowthOS/) · [PRD](docs/PRD.md) · [Strategy](docs/STRATEGY.md) · [Architecture](docs/ARCHITECTURE.md) · [Case study](docs/CASE_STUDY.md)
 
+## Product preview
+
+[![GrowthOS dashboard](growthos-dashboard.png)](https://shrishtijoshi04.github.io/GrowthOS/)
+
+*Application dashboard with synthetic demonstration data. Click the screenshot to launch the live workspace.*
+
 ## Features
 Channel-scoped funnel analytics, paid cohort retention heatmap, editable A/B experiment calculator, first-touch channel economics, deterministic growth recommendations, editable ICE roadmap and executive brief export.
 
