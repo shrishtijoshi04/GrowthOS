@@ -1,0 +1,29 @@
+name: GrowthOS V3 CI
+on:
+  push:
+    branches: [growthos-v3]
+  pull_request:
+    branches: [growthos-v3]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node tests/engine.test.js
+      - run: node --check app.js
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install -r requirements.txt
+        working-directory: v3/backend
+      - run: python -m pytest
+        working-directory: v3/backend
+      - run: npm install --no-audit --no-fund
+        working-directory: v3/web
+      - run: npm run typecheck && npm run build
+        working-directory: v3/web
