@@ -1,5 +1,8 @@
 import os
-from uuid import UUID
+from uuid import UUID, uuid4
+from fastapi import Request
+from fastapi.responses import JSONResponse
+from fastapi.exceptions import RequestValidationError
 import httpx
 from fastapi import FastAPI, Depends, HTTPException
 from fastapi.security import HTTPBearer, HTTPAuthorizationCredentials
@@ -34,12 +37,12 @@ def session(credentials: HTTPAuthorizationCredentials | None = Depends(bearer)):
 def db(session, method, path, **kwargs):
     url,headers=session
     try:
-        response=httpx.request(method,url+"/rest/v1/"+path,headers=headers,timeout=10,**kwargs)
+        response=httpx.request(method,url+"/rest/v1/"+path,headers={**headers,"Prefer":"return=representation"},timeout=10,**kwargs)
     except httpx.RequestError:
         raise HTTPException(503,"Database unavailable")
     if response.status_code>=400:
         raise HTTPException(403 if response.status_code==403 else 409 if response.status_code==409 else 503,"Database request rejected")
-    return response.json()
+    return response.json() if response.content else None
 
 class WorkspaceInput(BaseModel):
     id: UUID
@@ -67,3 +70,16 @@ def projects(workspace_id:UUID,s=Depends(session)):
     if not rows:
         raise HTTPException(404,"Workspace not found")
     return db(s,"GET","projects",params={"workspace_id":"eq."+str(workspace_id),"select":"id,name","limit":100})
+
+@app.exception_handler(HTTPException)
+async def api_error(request:Request,exc:HTTPException):
+    return JSONResponse(status_code=exc.status_code,content={"code":"HTTP_"+str(exc.status_code),"message":str(exc.detail),"request_id":str(uuid4()),"field_errors":[]},headers=exc.headers)
+
+@app.exception_handler(RequestValidationError)
+async def validation_error(request:Request,exc:RequestValidationError):
+    return JSONResponse(status_code=422,content={"code":"VALIDATION_ERROR","message":"Invalid request","request_id":str(uuid4()),"field_errors":[{"field":".".join(map(str,e["loc"])),"message":e["msg"]} for e in exc.errors()]})
+
+@app.post("/v1/workspaces/{workspace_id}/projects")
+def create_project(workspace_id:UUID,body:WorkspaceInput,s=Depends(session)):
+    projects(workspace_id,s)
+    return db(s,"POST","projects",json={"id":str(body.id),"workspace_id":str(workspace_id),"name":body.name})
