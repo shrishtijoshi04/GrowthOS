@@ -1,0 +1,16 @@
+begin;
+grant insert on public.projects to authenticated;
+create policy project_insert on public.projects for insert to authenticated with check(exists(select 1 from public.memberships m where m.workspace_id=projects.workspace_id and m.user_id=auth.uid() and m.role in ('owner','editor')));
+alter table public.projects add constraint project_name_valid check(length(trim(name)) between 1 and 100);
+create table public.analysis_snapshots(id uuid primary key default gen_random_uuid(),project_id uuid not null references public.projects on delete cascade,definition jsonb not null,result jsonb not null,created_at timestamptz not null default now(),unique(project_id,id));
+create table public.decisions(id uuid primary key default gen_random_uuid(),project_id uuid not null references public.projects on delete cascade,snapshot_id uuid not null,hypothesis text not null,owner_id uuid references auth.users,foreign key(project_id,snapshot_id) references public.analysis_snapshots(project_id,id));
+create table public.experiments(id uuid primary key default gen_random_uuid(),project_id uuid not null references public.projects on delete cascade,hypothesis text not null,status text not null default 'draft' check(status in ('draft','running','completed','cancelled')));
+alter table public.analysis_snapshots enable row level security;
+alter table public.decisions enable row level security;
+alter table public.experiments enable row level security;
+revoke all on public.analysis_snapshots,public.decisions,public.experiments from anon,authenticated;
+grant select on public.analysis_snapshots,public.decisions,public.experiments to authenticated;
+create policy snapshot_read on public.analysis_snapshots for select to authenticated using(exists(select 1 from public.projects p where p.id=analysis_snapshots.project_id));
+create policy decision_read on public.decisions for select to authenticated using(exists(select 1 from public.projects p where p.id=decisions.project_id));
+create policy experiment_read on public.experiments for select to authenticated using(exists(select 1 from public.projects p where p.id=experiments.project_id));
+commit;
